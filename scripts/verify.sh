@@ -23,6 +23,6 @@ curl -fsS "$frontend/api/menu" | tee evidence/menu.json
 curl -fsS -H 'Content-Type: application/json' -d '{"items":[{"id":1}]}' "$frontend/api/orders" | tee evidence/order.json
 id=$(jq -er '.orderId' evidence/order.json)
 [[ "$id" =~ ^FOOD-[a-f0-9-]+$ ]]
-k exec deploy/mysql -- sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u "$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT order_id,created_at FROM demo_orders ORDER BY created_at DESC LIMIT 5"' | tee evidence/mysql.txt
+k exec deploy/mysql -- sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT order_id,created_at FROM demo_orders ORDER BY created_at DESC LIMIT 5"' | tee evidence/mysql.txt
 grep -F "$id" evidence/mysql.txt
 python3 -u scripts/verify.py

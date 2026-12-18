@@ -18,6 +18,7 @@ config grafana-source grafana/datasources.yaml
 config grafana-provider grafana/provider.yaml
 config grafana-dashboard grafana/dashboard.json
 config grafana-alert grafana/alert.yaml
+k rollout status deployment/mysql --timeout=240s
 k apply -f k8s/05-backend.yaml -f k8s/06-frontend.yaml
 if [[ "${DEMO:-false}" == true ]]; then k set env deployment/backend DEMO_ENABLED=true; fi
 k apply -f k8s/08-monitoring.yaml

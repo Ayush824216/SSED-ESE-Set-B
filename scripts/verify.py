@@ -36,6 +36,9 @@ with sync_playwright() as pw:
         visit((out/(name+'.json')).resolve().as_uri())
         page.add_style_tag(content='pre {white-space:pre-wrap;overflow-wrap:anywhere;font:19px/1.45 monospace;padding:18px}')
         snap(name)
+    for name in ("cluster","mysql"):
+        visit((out/(name+".txt")).resolve().as_uri())
+        snap(name)
     visit(web)
     page.get_by_text('Margherita Pizza').wait_for()
     snap('menu')
