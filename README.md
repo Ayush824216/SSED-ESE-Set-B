@@ -13,7 +13,7 @@ Angular runs behind Nginx. Its /api requests reach Spring Boot via backend:8080.
 | Angular | [Frontend](https://github.com/users/Ayush824216/packages/container/package/ese-b-frontend) | ghcr.io/ayush824216/ese-b-frontend:v1 |
 | Spring Boot | [Backend](https://github.com/users/Ayush824216/packages/container/package/ese-b-backend) | ghcr.io/ayush824216/ese-b-backend:v1 |
 
-Use Docker, Kind, kubectl, Bash, OpenSSL and Python 3. Run from a writable directory. Select an isolated cluster with a default StorageClass. Run the deployment script from the repository root. It expands the Secret template before applying it.
+Use Docker, Kind, kubectl, Bash, OpenSSL and Python 3. The verification script also uses curl and jq. Run from a writable directory. Select an isolated cluster with a default StorageClass. Run the deployment script from the repository root. It expands the Secret template before applying it.
 
 ```bash
 git clone https://github.com/Ayush824216/SSED-ESE-Set-B.git
@@ -76,3 +76,19 @@ kubectl -n food-ordering set env deployment/backend DEMO_ENABLED-
 ```
 
 Three workers request a 1.6 second response, a controlled 500 and the menu in a loop. The test waits for the Grafana evaluation, captures the dashboard and saves PromQL API output. After stopping traffic allow five minutes for the sample window to clear. Removing a disposable cluster with `kind delete cluster --name eats` also removes its database.
+
+## Verification record
+
+[Kind run 50254745049](https://github.com/Ayush824216/SSED-ESE-Set-B/actions/runs/50254745049) · [All screenshots and raw results](docs/evidence/) · [Grafana export](docs/evidence/dashboard.json)
+
+| Check | Captured evidence |
+| --- | --- |
+| Kubernetes | [Pods, services and bound storage](docs/evidence/cluster.txt) |
+| Ordering | [Menu](docs/evidence/menu.png) · [Browser confirmation](docs/evidence/order.png) · [API response](docs/evidence/order.json) · [Matching MySQL row](docs/evidence/mysql.txt) |
+| Metrics | [Actuator output](docs/evidence/metrics.txt) · [Target status](docs/evidence/targets.png) |
+| PromQL | [Request rate](docs/evidence/query-1.png) · [p95](docs/evidence/query-2.png) · [5xx rate](docs/evidence/query-3.png) · [Availability](docs/evidence/query-4.png) |
+| Grafana | [Dashboard](docs/evidence/grafana.png) · [Rule](docs/evidence/alert-config.png) · [Evaluation](docs/evidence/evaluation.png) · [Alerts](docs/evidence/alerts.png) |
+
+The browser and API tests place separate orders. The MySQL check matches the API order ID. The elevated error rate and latency are intentional test traffic. Query screenshots show the Prometheus API responses with their expressions. The cluster and its loopback addresses exist only during the test.
+
+ChatGPT and Codex assisted with implementation, deployment, verification and documentation.

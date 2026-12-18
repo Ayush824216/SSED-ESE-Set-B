@@ -1,5 +1,5 @@
 .env
-evidence/
+/evidence/
 node_modules/
 dist/
 target/
